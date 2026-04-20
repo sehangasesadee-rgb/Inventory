@@ -1,0 +1,43 @@
+class Student {
+    static int totalStudents;
+    static String schoolName = "Default School";
+    static int nextRollNumber = 1001;
+    String name;
+    int rollNumber;
+    char grade;
+
+    public static void setSchool(String sName){
+        schoolName = sName;
+    }
+    public static int getTotalStudents(){
+        return totalStudents;
+    }
+    public String toString(){
+        return "School : " + schoolName +
+        "\nName : " + name +
+        "\nRool number : " + rollNumber +
+        "\nGrade : " + grade +
+        "\n============";
+    }
+
+    Student(String name, char grade){
+        this.name = name;
+        this.grade = grade;
+        this.rollNumber = nextRollNumber++;
+        totalStudents++;
+    }
+
+}
+class Main{
+    public static void main(String[] args){
+        Student.setSchool("IJSE");
+        Student s1 = new Student("Dihini", 'A');
+        Student s2 = new Student("Sehanga", 'B');
+
+        int total = Student.getTotalStudents();
+        System.out.println(s1);
+        System.out.println(s2);
+        System.out.println("Total number of student : " + Student.totalStudents);
+    }
+}
+   
